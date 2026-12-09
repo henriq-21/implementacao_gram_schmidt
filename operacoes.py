@@ -38,12 +38,12 @@ def projecao_ortogonal(u: list[float], v: list[float], eps: float = 1e-10) -> li
     Calcula a projeção ortogonal de u sobre v: (<u, v> / <v, v>) * v.
     Lança ValueError se <v, v> for menor que eps (evita divisão por zero).
     """
-    denominador = produto_interno(u, u)
+    denominador = produto_interno(v, v)
     if abs(denominador) <= eps:
         raise ZeroDivisionError(
             "Não é possível projetar sobre um vetor nulo ou próximo de zero."
         )
-    fator = produto_interno(v, u) / denominador
+    fator = produto_interno(u, v) / denominador
     return produto_escalar(fator, u)
 
 
