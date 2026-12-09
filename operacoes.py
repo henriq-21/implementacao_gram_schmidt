@@ -3,13 +3,13 @@ import math
 
 def soma(u: list[float], v: list[float]) -> list[float]:
     """Retorna a soma vetorial u + v sem alterar os vetores originais."""
-    return [u + v for u, v in zip(u, v)]
+    return [a + b for a, b in zip(u,v)]
 
 
 
 def subtracao(u: list[float], v: list[float]) -> list[float]:
     """Retorna a subtração vetorial u - v sem alterar os vetores originais."""
-    return [u - v for u, v in zip(u, v)]
+    return [a - b for a, b in zip(u,v)]
 
 
 def produto_escalar(escalar: float, v: list[float]) -> list[float]:
@@ -21,7 +21,7 @@ def produto_escalar(escalar: float, v: list[float]) -> list[float]:
 def produto_interno(u: list[float], v: list[float]) -> float:
     """Calcula o produto interno usual <u, v>."""
     soma = 0.0
-    for a, b in zip (u, v):
+    for a, b in zip (u,v):
         soma += a * b
     return soma
 
@@ -36,7 +36,7 @@ def norma(v: list[float]) -> float:
 def projecao_ortogonal(u: list[float], v: list[float], eps: float = 1e-10) -> list[float]:
     """
     Calcula a projeção ortogonal de u sobre v: (<u, v> / <v, v>) * v.
-    Lança ValueError se <v, v> for menor que eps (evita divisão por zero).
+    Lança ZeoDivisionError se <v, v> for menor que eps (evita divisão por zero).
     """
     denominador = produto_interno(v, v)
     if abs(denominador) <= eps:
@@ -44,7 +44,7 @@ def projecao_ortogonal(u: list[float], v: list[float], eps: float = 1e-10) -> li
             "Não é possível projetar sobre um vetor nulo ou próximo de zero."
         )
     fator = produto_interno(u, v) / denominador
-    return produto_escalar(fator, u)
+    return produto_escalar(fator, v)
 
 
 
